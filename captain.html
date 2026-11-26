@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Badvel Express | Captain Dashboard</title>
+  <link rel="stylesheet" href="captain.css">
+  <script src="captain.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <h2>🚴 Badvel Express</h2>
+    <button id="logoutButton" class="logout-button">Logout</button>
+  </header>
+
+  <main class="captain-container">
+
+    <section class="welcome-card">
+      <h1>Captain Dashboard</h1>
+      <p>Welcome, <strong id="captainName">Captain</strong></p>
+      <p>View available orders and manage your deliveries.</p>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <h3>Available Orders</h3>
+        <p id="availableCount">0</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>My Deliveries</h3>
+        <p id="myDeliveryCount">0</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Completed</h3>
+        <p id="completedCount">0</p>
+      </div>
+    </section>
+
+    <section class="orders-section">
+      <h2>Available Orders</h2>
+      <p class="section-note">
+        Orders confirmed by the admin and not yet assigned to a captain.
+      </p>
+      <div id="availableOrders" class="orders-grid"></div>
+    </section>
+
+    <section class="orders-section">
+      <h2>My Assigned Orders</h2>
+      <div id="myOrders" class="orders-grid"></div>
+    </section>
+
+  </main>
+
+</body>
+</html>

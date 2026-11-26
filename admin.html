@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Badvel Express | Admin</title>
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <h2>🥬 Badvel Express</h2>
+    <p class="admin-label">ADMIN PANEL</p>
+    <nav>
+      <a href="#dashboard" class="active">▦ Dashboard</a>
+      <a href="#products">🛒 Products</a>
+      <a href="#orders">📦 Orders</a>
+    </nav>
+    <a class="store-link" href="index.html">← Visit Store</a>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1>Admin Dashboard</h1>
+        <p>Manage your Badvel Express grocery store</p>
+      </div>
+      <span class="admin-chip">Administrator</span>
+    </header>
+
+    <section id="dashboard">
+      <h2>Overview</h2>
+      <div class="stats">
+        <article class="stat-card">
+          <span>Total Products</span>
+          <strong id="totalProducts">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Total Orders</span>
+          <strong id="totalOrders">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Total Sales</span>
+          <strong id="totalSales">₹0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Pending Orders</span>
+          <strong id="pendingOrders">0</strong>
+        </article>
+      </div>
+    </section>
+
+    <section id="products" class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>Manage Products</h2>
+          <p>Add or update grocery products</p>
+        </div>
+        <button id="showProductForm" class="primary-btn">+ Add Product</button>
+      </div>
+
+      <form id="productForm" class="product-form hidden">
+        <h3 id="formTitle">Add New Product</h3>
+        <input type="hidden" id="productId">
+
+        <div class="form-grid">
+          <label>Product Name
+            <input id="productName" required placeholder="Example: Fresh Tomatoes">
+          </label>
+          <label>Category
+            <select id="productCategory" required>
+              <option value="Vegetables">Vegetables</option>
+              <option value="Fruits">Fruits</option>
+              <option value="Dairy & Bakery">Dairy & Bakery</option>
+              
+              <option value="Snacks & Beverages">Snacks & Beverages</option>
+              <option value="Personal Care">Personal Care</option>
+              <option value="Daily Needs">Daily Needs</option>
+              <option value="Grocery">Grocery</option>
+              <option value="Stationery">Stationery</option>
+              <option value="Household Cleaning ">Household Cleaning </option>
+            </select>
+          </label>
+          <label>Price (₹)
+            <input id="productPrice" type="number" min="0" step="0.01" required>
+          </label>
+          <label>Unit
+            <input id="productUnit" required placeholder="Example: 1 kg">
+          </label>
+          <label>Stock Quantity
+            <input id="productStock" type="number" min="0" required>
+          </label>
+          <label>Emoji
+            <input id="productEmoji" maxlength="8" placeholder="🥕">
+          </label>x
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="primary-btn">Save Product</button>
+          <button type="button" id="cancelProductForm" class="secondary-btn">Cancel</button>
+        </div>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="productTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="orders" class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>Customer Orders</h2>
+          <p>View orders and update their status</p>
+        </div>
+        <button type="button" id="clearOrdersBtn" class="delete-btn">
+  Clear All Orders
+</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+            <thead>
+  <tr>
+    <th>Order ID</th>
+    <th>Customer</th>
+    <th>Ordered Products</th>
+    <th>Amount</th>
+    <th>Payment</th>
+    <th>Status</th>
+    <th>Assign Captain</th>
+    <th>Update Status</th>
+  </tr>
+</thead>
+<tbody id="orderTable"></tbody>
+        
+        </table>
+      </div>
+      <p id="emptyOrders" class="empty-message hidden">No customer orders yet.</p>
+    </section>
+  </main>
+</body>
+</html>

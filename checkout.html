@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout - Badvel Express</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+    
+    <style>
+
+/* BADVEL EXPRESS - COD CHECKOUT */
+
+.cod-option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    margin: 12px 0;
+    border: 2px solid #198754;
+    border-radius: 12px;
+    background: #f0fff5;
+}
+
+.cod-icon {
+    font-size: 30px;
+}
+
+.cod-details {
+    flex: 1;
+}
+
+.cod-details strong {
+    display: block;
+    color: #176b3a;
+    font-size: 16px;
+}
+
+.cod-details p {
+    margin: 5px 0 0;
+    font-size: 13px;
+    color: #555;
+}
+
+.cod-check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: #198754;
+    color: white;
+    font-weight: bold;
+}
+
+.cod-option + .hint {
+    color: #555;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 600px) {
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .cod-option {
+        padding: 12px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <a class="brand" href="index.html">
+        <span class="brand-mark">✳</span>
+        <span>
+            Badvel <span class="brand-accent">Express</span>
+            <small>Freshness at your doorstep</small>
+        </span>
+    </a>
+
+    <div class="location">
+        📍 <strong>Badvel & nearby villages</strong>
+    </div>
+
+    <a class="cart-link" href="cart.html">
+        🛒 Cart <b class="cart-count">0</b>
+    </a>
+
+</header>
+
+<main class="container page-main">
+
+    <div class="page-title">
+        <span class="eyebrow">ALMOST THERE</span>
+        <h1>Complete Your Order</h1>
+        <p>Enter your delivery details and place your order.</p>
+    </div>
+
+    <div class="checkout-layout">
+
+        <!-- CUSTOMER DELIVERY FORM -->
+
+        <form id="checkout-form" class="panel form-panel">
+
+            <h2>Delivery Information</h2>
+
+            <label>
+                Full Name
+                <input
+                    name="name"
+                    type="text"
+                    placeholder="Enter your full name"
+                    required
+                >
+            </label>
+
+            <label>
+                Mobile Number
+                <input
+                    name="phone"
+                    type="tel"
+                    placeholder="Enter 10-digit mobile number"
+                    pattern="[6-9][0-9]{9}"
+                    maxlength="10"
+                    required
+                >
+            </label>
+
+            <label>
+                Village / Town
+                <input
+                    name="village"
+                    type="text"
+                    placeholder="Enter your village or town"
+                    required
+                >
+            </label>
+
+            <label>
+                Full Delivery Address
+                <textarea
+                    name="address"
+                    rows="4"
+                    placeholder="House number, street, landmark"
+                    required
+                ></textarea>
+            </label>
+
+            <!-- CASH ON DELIVERY -->
+
+            <h2>Payment Method</h2>
+
+            <div class="cod-option">
+
+                <div class="cod-icon">💵</div>
+
+                <div class="cod-details">
+                    <strong>Cash on Delivery</strong>
+                    <p>Pay cash when your groceries arrive.</p>
+                </div>
+
+                <span class="cod-check">✓</span>
+
+            </div>
+
+            <input
+                type="hidden"
+                name="payment"
+                value="Cash on Delivery"
+            >
+
+            <p class="hint">
+                No online payment required.
+                Pay only when your order is delivered.
+            </p>
+
+            <button
+                type="submit"
+                class="btn btn-primary btn-wide"
+            >
+                Place Order →
+            </button>
+
+        </form>
+
+        <!-- ORDER SUMMARY -->
+
+        <aside
+            id="checkout-summary"
+            class="panel summary-panel"
+        ></aside>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+    <b>Badvel Express</b>
+    <p>Fresh groceries delivered to your doorstep.</p>
+</footer>
+
+<nav class="mobile-nav">
+
+    <a href="index.html">
+        ⌂
+        <small>Home</small>
+    </a>
+
+    <a href="products.html">
+        ▦
+        <small>Shop</small>
+    </a>
+
+    <a class="active" href="cart.html">
+        🛒
+        <small>Cart</small>
+    </a>
+
+    <a href="orders.html">
+        ▤
+        <small>Orders</small>
+    </a>
+
+</nav>
+
+</body>
+</html>
